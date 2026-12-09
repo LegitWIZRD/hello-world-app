@@ -26,13 +26,13 @@ Use the deploy tool with:
 - Repo URL: `https://github.com/LegitWIZRD/hello-world-app.git`
 - Ref: `main`
 - Build path: any absolute path on the target (e.g. `/opt/hello-world-app`)
-- Build command:
+- Build command (first-run safe — tolerates a missing prior container):
 
   ```
-  docker build -t hello-world . && docker stop hello-world && docker rm hello-world && docker run -d --name hello-world -p 8080:8080 hello-world
+  docker build -t hello-world . && { docker rm -f hello-world 2>/dev/null || true; } && docker run -d --name hello-world -p 8080:8080 hello-world
   ```
 
-  (idempotent: stops/removes the old container if present, starts a fresh one)
+  (builds, removes any prior container, starts a fresh one)
 
 - Artifacts on failure: none needed (build output is discarded on failure as
   usual)
